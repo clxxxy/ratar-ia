@@ -81,7 +81,7 @@ atualizar, remover, fixar versões ou publicar. A publicação externa não é a
 
 Precisa de um agente compatível com skills e leitura de arquivos. Acesso à web
 permite pesquisa atualizada; sem ele, a análise fica limitada ao material fornecido.
-Salvar o acervo exige permissão de escrita. Nenhum provedor específico é obrigatório.
+Salvar o acervo exige permissão de escrita no diretório de destino. Nenhum provedor específico é obrigatório.
 
 A skill pesquisa e documenta: não altera sistemas nem cria contas. Usa somente
 acessos autorizados e não solicita segredos no chat. Busca a maior cobertura possível
