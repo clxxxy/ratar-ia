@@ -103,4 +103,4 @@ a completude da pesquisa. Os testes usam dados fictícios; detalhes em
 
 ## Licença
 
-[MIT](LICENSE).
+Distribuída sob a licença [MIT](LICENSE).
