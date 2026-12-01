@@ -243,3 +243,34 @@ npm: 54402466b3ec13867977d1ebcdbd6ba6bf84c965. A confirmação também informou
 processamento, e a primeira consulta pública ainda respondeu E404 para a versão.
 Aceitação do envio não foi confundida com disponibilidade pública ou instalação
 verificada. Não houve commit, push ou alteração de versão após o envio.
+## 9. Módulo de pessoas
+
+Em 01/12/2026, com a skill rataria-pessoas, npm test terminou com 65 aprovados,
+zero falhas e zero ignorados no macOS com Node.js v23.9.0. Os 14 testes novos
+usam páginas e respostas de API sintéticas, sem rede: grafia, candidatos de
+usuário, diretório do Facebook, classificação de perfis, URLs de resultado,
+pedidos ao Serper, ao Tavily e ao Brave, levantamento completo, HTML escapado e
+CLI. O instalador ganhou testes para --skill, recibo próprio e isolamento entre
+as duas skills. No macOS os testes rodaram com TMPDIR fora de /var: com o TMPDIR
+padrão, 16 dos 21 testes do instalador falham também na versão 0.1.0, porque /var
+é link simbólico e o instalador recusa links. A CI em Linux e Windows não muda.
+
+Teste de aceitação com um nome real, autorizado pelo operador; os dados ficaram
+fora do repositório. O gabarito eram os perfis no Facebook e no Instagram que a
+Visão geral do Google e a busca manual mostravam, mais os dois homônimos
+conhecidos que ela cita. Em 30/11/2026, a RatarIA 0.1.0 com Codex e com Gemini não achou nenhum dos
+dois perfis, em 7 a 13 minutos por nome.
+
+| Configuração | Facebook | Instagram | Homônimos citados | Tempo |
+| --- | --- | --- | --- | --- |
+| Claude Code sem interação, skill e Chrome do operador, 1ª versão do texto | sim | sim | 0 de 2 | 122 s |
+| Mesma configuração, texto revisado (homônimos e conferência) | sim | sim | 2 de 2 | 97 s |
+| Claude Code sem interação, sem navegador nem chave de busca | sim | não | 1 de 2 | 86 s |
+
+O Facebook veio do diretório público (script). O Instagram veio da busca
+site:instagram.com no Google com nfpr=1, pelo navegador, e foi conferido pela
+URL pública. Sem navegador nem chave de busca, Instagram, LinkedIn, TikTok e X
+dependem de índice; a busca embutida dos agentes não devolveu os perfis. A busca
+por API (Serper, Tavily ou Brave) foi testada só com respostas sintéticas.
+O teste também revelou que o fetch do Node recusa a página do YouTube por
+cabeçalhos acima de 16 KB; as páginas passaram a usar node:https com limite maior.

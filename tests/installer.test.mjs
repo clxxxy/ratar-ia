@@ -286,3 +286,44 @@ test('falha de rollback preserva backup e informa onde recuperar', async context
   assert.ok(backup);
   assert.deepEqual(readFileSync(path.join(path.dirname(destination), backup, 'SKILL.md')), before);
 });
+test('instala a skill de pessoas em pasta propria, com recibo proprio', async context => {
+  const fixture = await setup(context);
+  const options = { ...fixture.options, skill: 'rataria-pessoas' };
+  assert.equal(fixture.resolveDestination(options), path.join(fixture.project, '.github', 'skills', 'rataria-pessoas'));
+  const result = await fixture.manageSkill({ ...options, action: 'install' });
+  assert.equal(result.skill, 'rataria-pessoas');
+  const destination = fixture.resolveDestination(options);
+  for (const filename of ['SKILL.md', 'scripts/pessoas.mjs', 'references/canais.md', 'assets/visao-geral.md', 'assets/exemplo-visao-geral.json']) {
+    assert.deepEqual(readFileSync(path.join(destination, filename)), readFileSync(path.join(fixture.packageRoot, 'skills', 'rataria-pessoas', filename)));
+  }
+  assert.equal(JSON.parse(readFileSync(path.join(destination, marker), 'utf8')).skill, 'rataria-pessoas');
+  assert.equal(existsSync(fixture.resolveDestination(fixture.options)), false, 'a skill principal nao e instalada junto');
+});
+
+test('as duas skills convivem e uma nao adota a instalacao da outra', async context => {
+  const fixture = await setup(context);
+  const pessoas = { ...fixture.options, skill: 'rataria-pessoas' };
+  await fixture.manageSkill({ ...fixture.options, action: 'install' });
+  await assert.rejects(() => fixture.manageSkill({ ...pessoas, action: 'update' }), /instalad/i);
+  await fixture.manageSkill({ ...pessoas, action: 'install' });
+  const principal = fixture.resolveDestination(fixture.options);
+  const receipt = JSON.parse(readFileSync(path.join(principal, marker), 'utf8'));
+  writeFileSync(path.join(fixture.resolveDestination(pessoas), marker), JSON.stringify({ ...receipt }));
+  await assert.rejects(() => fixture.manageSkill({ ...pessoas, action: 'uninstall' }), /marcador/i);
+  await fixture.manageSkill({ ...fixture.options, action: 'uninstall' });
+  assert.equal(existsSync(path.join(principal, 'SKILL.md')), false);
+  assert.equal(existsSync(path.join(fixture.resolveDestination(pessoas), 'SKILL.md')), true);
+});
+
+test('skill desconhecida falha antes de criar pastas, tambem pela CLI', async context => {
+  const fixture = await setup(context);
+  await assert.rejects(() => fixture.manageSkill({ ...fixture.options, action: 'install', skill: '../fora' }), /skill invalida/i);
+  assert.throws(() => fixture.resolveDestination({ ...fixture.options, skill: 'outra' }), /skill invalida/i);
+  assert.deepEqual(readdirSync(fixture.project), []);
+  const result = spawnSync(process.execPath, [cli, 'install', '--client', 'copilot', '--skill', 'outra', '--project', fixture.project], { encoding: 'utf8' });
+  assert.notEqual(result.status, 0);
+  assert.deepEqual(readdirSync(fixture.project), []);
+  const ok = spawnSync(process.execPath, [cli, 'install', '--client', 'claude', '--skill', 'rataria-pessoas', '--project', fixture.project, '--json'], { encoding: 'utf8' });
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.equal(JSON.parse(ok.stdout).destination, path.join(fixture.project, '.claude', 'skills', 'rataria-pessoas'));
+});

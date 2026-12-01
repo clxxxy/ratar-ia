@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = filename => JSON.parse(readFileSync(path.join(root, filename), 'utf8'));
+const pessoas = path.join(root, 'skills', 'rataria-pessoas', 'scripts', 'pessoas.mjs');
+const versaoDoScript = () => (readFileSync(pessoas, 'utf8').match(/export const VERSAO = '([^']*)';/) || [])[1];
 
 try {
   const mode = process.argv[2] || 'check';
@@ -24,15 +26,18 @@ try {
   assert.equal(marketplace.plugins[0].name, plugin.name, 'Nome do catalogo diverge do plugin.');
   assert.equal(marketplace.plugins[0].source, './', 'O plugin deve reutilizar a raiz deste repositorio.');
   assert.equal(metadata.bin?.rataria, 'cli/rataria.mjs', 'Entrada CLI inesperada.');
-  for (const filename of ['cli/rataria.mjs', 'lib/installer.mjs', 'skills/rataria/SKILL.md', 'skills/rataria/references/acervo.md', 'skills/rataria/assets/exemplo-acervo.json', 'skills/rataria/scripts/validar-acervo.mjs']) {
+  for (const filename of ['cli/rataria.mjs', 'lib/installer.mjs', 'skills/rataria/SKILL.md', 'skills/rataria/references/acervo.md', 'skills/rataria/assets/exemplo-acervo.json', 'skills/rataria/scripts/validar-acervo.mjs', 'skills/rataria-pessoas/SKILL.md', 'skills/rataria-pessoas/scripts/pessoas.mjs', 'skills/rataria-pessoas/references/canais.md', 'skills/rataria-pessoas/assets/visao-geral.md', 'skills/rataria-pessoas/assets/exemplo-visao-geral.json']) {
     assert.ok(existsSync(path.join(root, filename)), `Recurso ausente: ${filename}`);
   }
+  assert.ok(metadata.files?.includes('skills/rataria-pessoas/'), 'O pacote npm deve incluir skills/rataria-pessoas/.');
   assert.ok(!plugin.hooks && !plugin.mcpServers && !plugin.commands && !plugin.agents && !plugin.skills, 'O plugin deve usar somente a pasta skills padrao, sem componentes duplicados.');
   if (mode === 'sync') {
     plugin.version = metadata.version;
     writeFileSync(path.join(root, '.claude-plugin', 'plugin.json'), `${JSON.stringify(plugin, null, 2)}\n`);
+    writeFileSync(pessoas, readFileSync(pessoas, 'utf8').replace(/export const VERSAO = '[^']*';/, `export const VERSAO = '${metadata.version}';`));
   }
   assert.equal(plugin.version, metadata.version, 'Versao do plugin diverge do pacote; execute npm run sync:version.');
+  assert.equal(versaoDoScript(), metadata.version, 'Versao do script de pessoas diverge do pacote; execute npm run sync:version.');
   if (!flags.includes('--quiet')) process.stdout.write(`Distribuicao verificada: ${metadata.version}.\n`);
 } catch (error) {
   process.stderr.write(`Distribuicao: ${error.message}\n`);

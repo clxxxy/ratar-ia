@@ -1,7 +1,7 @@
 {
   "name": "ratar-ia",
-  "version": "0.1.0",
-  "description": "Instale e atualize a skill RatarIA para pesquisa aprofundada com agentes de IA.",
+  "version": "0.2.0",
+  "description": "Instale e atualize as skills RatarIA (pesquisa aprofundada) e RatarIA Pessoas (perfis públicos e visão geral) para agentes de IA.",
   "type": "module",
   "bin": {
     "rataria": "cli/rataria.mjs"
@@ -10,6 +10,7 @@
     "cli/",
     "lib/",
     "skills/rataria/",
+    "skills/rataria-pessoas/",
     ".claude-plugin/",
     "scripts/distribution.mjs",
     "DISTRIBUTION.md"
@@ -28,6 +29,6 @@
   },
   "homepage": "https://github.com/clxxxy/ratar-ia#readme",
   "bugs": { "url": "https://github.com/clxxxy/ratar-ia/issues" },
-  "keywords": ["agent-skills", "deep-research", "copilot", "claude-code", "codex", "rataria"],
+  "keywords": ["agent-skills", "deep-research", "copilot", "claude-code", "codex", "rataria", "osint"],
   "license": "MIT"
 }
