@@ -274,3 +274,13 @@ dependem de índice; a busca embutida dos agentes não devolveu os perfis. A bus
 por API (Serper, Tavily ou Brave) foi testada só com respostas sintéticas.
 O teste também revelou que o fetch do Node recusa a página do YouTube por
 cabeçalhos acima de 16 KB; as páginas passaram a usar node:https com limite maior.
+
+O mesmo caso rodou num servidor Linux (IP de datacenter), sem navegador e sem chave
+de busca. O script, como usuário sem privilégio, levou 20 s: achou o Facebook pelo
+diretório (14 perfis listados) e conferiu Facebook, YouTube e GitHub, mas o Instagram
+e o Threads ficaram não verificáveis para esse IP (muro de login). Dois agentes sem
+terminal receberam as instruções da skill e o resultado do script no prompt: Codex
+com busca em índice (265 s, 20 buscas) e Gemini do Antigravity com search_web (371 s,
+37 buscas). Os dois mantiveram o Facebook e nenhum achou o Instagram; o Gemini trouxe
+os dois homônimos conhecidos e o Codex, um. Num servidor, o Instagram depende da
+busca por API.
