@@ -20,6 +20,8 @@ test('plugin e marketplace reutilizam a skill e a versao do pacote', () => {
   assert.equal(marketplace.plugins[0].name, plugin.name);
   assert.equal(path.resolve(root, marketplace.plugins[0].source), root);
   assert.equal(existsSync(path.join(root, 'skills', 'rataria', 'SKILL.md')), true);
+  assert.equal(existsSync(path.join(root, 'skills', 'rataria-pessoas', 'SKILL.md')), true);
+  assert.equal(packageData.files.includes('skills/rataria-pessoas/'), true);
   assert.equal(plugin.hooks, undefined);
   assert.equal(plugin.mcpServers, undefined);
 });
@@ -36,7 +38,7 @@ test('sincronizacao explicita corrige versao em copia isolada e preserva campos 
     cpSync(path.join(root, name), path.join(directory, name), { recursive: true });
   }
   const packageData = json(path.join(root, 'package.json'));
-  packageData.version = '0.2.0';
+  packageData.version = '99.0.0';
   writeFileSync(path.join(directory, 'package.json'), JSON.stringify(packageData));
   const script = path.join(directory, 'scripts', 'distribution.mjs');
   const pluginPath = path.join(directory, '.claude-plugin', 'plugin.json');
@@ -46,7 +48,8 @@ test('sincronizacao explicita corrige versao em copia isolada e preserva campos 
   assert.match(check.stderr, /versao/i);
   const sync = spawnSync(process.execPath, [script, 'sync'], { cwd: directory, encoding: 'utf8' });
   assert.equal(sync.status, 0, sync.stderr);
-  assert.deepEqual(json(pluginPath), { ...before, version: '0.2.0' });
+  assert.deepEqual(json(pluginPath), { ...before, version: '99.0.0' });
+  assert.match(readFileSync(path.join(directory, 'skills', 'rataria-pessoas', 'scripts', 'pessoas.mjs'), 'utf8'), /export const VERSAO = '99\.0\.0';/);
   assert.equal(spawnSync(process.execPath, [script, 'check'], { cwd: directory }).status, 0);
 });
 
@@ -70,6 +73,7 @@ test('tarball npm inclui todos os recursos e funciona fora do repositorio', { sk
     }
   }
   verifyResources('skills/rataria');
+  verifyResources('skills/rataria-pessoas');
   assert.equal([...paths].some(filename => /^(tests|docs|\.git)\//.test(filename)), false);
   const tarball = path.join(directory, manifest.filename);
   const invoke = action => spawnSync(process.execPath, [process.env.npm_execpath, 'exec', '--offline', '--yes', '--ignore-scripts', '--package', tarball, '--', 'rataria', action, '--client', 'copilot', '--project', consumer, '--json'], { cwd: consumer, encoding: 'utf8', env: { ...process.env, npm_config_cache: cache, npm_config_update_notifier: 'false' } });

@@ -36,6 +36,26 @@ Depois de instalar, peça ao agente:
 Informe o tema, o objetivo e os limites de tempo ou acesso. Para continuar depois,
 forneça o acervo anterior e diga o que deseja aprofundar ou atualizar.
 
+## Módulo de pessoas
+
+A skill `rataria-pessoas` acha os perfis públicos de uma pessoa a partir do nome, do e-mail,
+do telefone ou de um usuário, e entrega uma visão geral no formato da Visão geral criada por IA
+do Google: resumo, perfis com a grafia exata, nomes semelhantes e fontes.
+
+> Use a RatarIA Pessoas para montar a visão geral de "Nome Sobrenome". Finalidade: receber bem
+> quem tem reserva. Pistas: mora em Campinas e trabalha com arquitetura.
+
+Ela traz o script `scripts/pessoas.mjs` (Node.js 18.3+, sem dependências). O script consulta o
+diretório público do Facebook, confere a URL pública de cada candidato de usuário, busca por API
+quando há chave (`SERPER_API_KEY`, `TAVILY_API_KEY` ou `BRAVE_API_KEY`), lê o Gravatar do e-mail
+e gera a página da visão geral. Quando o agente controla um navegador, a skill também usa a
+busca do Google com a correção automática desligada.
+
+Sem chave de busca nem navegador, Instagram, LinkedIn, TikTok e X raramente aparecem: a busca
+embutida dos agentes quase não devolve páginas de perfil. A skill não usa dado vazado, não burla
+CAPTCHA nem bloqueio, não registra dado sensível nem perfis de menores, e o nome sozinho nunca
+prova que um perfil é da pessoa. Quem pesquisa responde pela finalidade e pela LGPD.
+
 ## Instalação
 
 Escolha um canal por cliente para evitar instalações duplicadas.
@@ -44,6 +64,7 @@ Escolha um canal por cliente para evitar instalações duplicadas.
 
 ```sh
 npx skills add clxxxy/ratar-ia --skill rataria
+npx skills add clxxxy/ratar-ia --skill rataria-pessoas
 ```
 
 O gerenciador permite escolher o cliente. Adicione `-g` para instalar no perfil
@@ -66,6 +87,7 @@ npx ratar-ia@latest install --client copilot --scope user
 ```
 
 O instalador requer Node.js 18.3+. Clientes: `copilot`, `claude`, `codex` e `agents`.
+Para o módulo de pessoas, acrescente `--skill rataria-pessoas`.
 Use `--scope project` para instalar apenas no projeto atual ou `--dry-run` para simular.
 
 Também é possível executar o instalador na raiz deste repositório:

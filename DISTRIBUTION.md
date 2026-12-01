@@ -1,7 +1,7 @@
 # Instalacao e distribuicao
 
-A pasta skills/rataria e a fonte unica. O pacote npm, o plugin e o catalogo
-distribuem esses mesmos arquivos, sem hooks, servidores ou instalacao automatica
+As pastas skills/rataria e skills/rataria-pessoas sao as fontes unicas de cada
+skill. O pacote npm, o plugin e o catalogo distribuem esses mesmos arquivos, sem hooks, servidores ou instalacao automatica
 no perfil durante npm install. Escolha um canal por cliente; os gerenciadores
 nao compartilham recibos nem assumem posse de instalacoes uns dos outros.
 
@@ -24,6 +24,7 @@ node cli/rataria.mjs install --client copilot --scope project --dry-run
 node cli/rataria.mjs install --client copilot --scope project
 node cli/rataria.mjs update --client copilot --scope project
 node cli/rataria.mjs uninstall --client copilot --scope project
+node cli/rataria.mjs install --client claude --skill rataria-pessoas
 ```
 
 Pelo npm, apos a versao estar disponivel no registry:
@@ -45,6 +46,10 @@ durante uma pesquisa ativa; recarregue o cliente depois de concluir.
 | claude | .claude/skills/rataria | ~/.claude/skills/rataria |
 | codex | .agents/skills/rataria | ~/.agents/skills/rataria |
 | agents | .agents/skills/rataria | ~/.agents/skills/rataria |
+
+--skill rataria-pessoas instala o modulo de pessoas na pasta irma (por exemplo
+.claude/skills/rataria-pessoas), com recibo proprio; o padrao continua rataria.
+Uma skill nunca adota nem remove a instalacao da outra.
 
 project e o padrao; cliente e obrigatorio. --project aponta outro diretorio de
 projeto e nao pode ser combinado com --scope user. --json retorna o resultado
@@ -77,6 +82,7 @@ O repositorio segue o formato Agent Skills, reconhecido pelo gerenciador externo
 
 ```sh
 npx skills add clxxxy/ratar-ia --skill rataria
+npx skills add clxxxy/ratar-ia --skill rataria-pessoas
 npx skills check
 npx skills update rataria
 ```
@@ -91,7 +97,8 @@ apenas por criar manifests; depende das regras do servico.
 
 O catalogo proprio esta em [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)
 e o plugin em [.claude-plugin/plugin.json](.claude-plugin/plugin.json).
-Ambos reutilizam skills/rataria na raiz. Nao ha extensao de VS Code separada.
+Ambos reutilizam a pasta skills na raiz: o plugin rataria traz as duas skills.
+Nao ha extensao de VS Code separada.
 
 Em Claude Code compativel, depois de publicar os arquivos no GitHub:
 
@@ -118,7 +125,8 @@ formato, mas sua descoberta precisa ser conferida no cliente escolhido.
 
 ## Versoes e publicacao
 
-package.json e a fonte da versao. O comando de versao sincroniza plugin.json;
+package.json e a fonte da versao. O comando de versao sincroniza plugin.json e a
+constante VERSAO de skills/rataria-pessoas/scripts/pessoas.mjs;
 o prepack apenas confere consistencia. Sem tags ou commits automaticos:
 
 ```sh
@@ -157,7 +165,10 @@ concorrencia real e falhas controladas de promocao/rollback. O teste de tarball
 requer execucao via npm test; node --test direto o identifica como ignorado.
 
 Em 05/11/2026, npm test terminou com 51 aprovados, zero falhas e zero ignorados
-no Windows com Node.js v24.6.0. Veja [tests/resultados.md](tests/resultados.md).
+no Windows com Node.js v24.6.0. Em 01/12/2026, com o modulo de pessoas, terminou com
+65 aprovados, zero falhas e zero ignorados no macOS com Node.js v23.9.0. No macOS,
+rode com TMPDIR fora de /var (por exemplo TMPDIR=/private/tmp/x): /var e um link
+simbolico e o instalador recusa links por seguranca. Veja [tests/resultados.md](tests/resultados.md).
 
 Plugin e marketplace foram aceitos pelo validador oficial em modo estrito no
 Windows. A CI verifica Node 18/22/24 em Windows e Linux; a execucao remota da CI

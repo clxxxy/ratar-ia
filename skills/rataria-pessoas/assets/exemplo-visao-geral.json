@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "consulta": "Marina Exemplo",
+  "gerado_em": "2026-12-01T10:00:00-03:00",
+  "sugestao": "Mariana Exemplo",
+  "resumo": "Exemplo fictício. Não há figura pública relevante com o nome exato **Marina Exemplo**, mas há perfis pessoais com esse nome e uma homônima conhecida chamada Mariana Exemplo.",
+  "secoes": [
+    {
+      "titulo": "Perfis com a grafia exata (\"Marina Exemplo\")",
+      "itens": [
+        {
+          "rotulo": "Redes sociais",
+          "texto": "Existem contas pessoais com esse nome na [rede A](https://rede-a.example.invalid/marinaexemplo) e na [rede B](https://rede-b.example.invalid/marina.exemplo). Os perfis não mostram cidade nem profissão.",
+          "fontes": ["f1", "f2"]
+        }
+      ]
+    },
+    {
+      "titulo": "Possíveis nomes semelhantes (\"Mariana Exemplo\")",
+      "itens": [
+        {
+          "rotulo": "Mariana Exemplo (ilustradora)",
+          "texto": "Ilustradora citada em uma reportagem fictícia sobre livros infantis.",
+          "fontes": ["f3"]
+        }
+      ]
+    }
+  ],
+  "perfis": [
+    {
+      "rede": "Rede A",
+      "nome": "Marina Exemplo",
+      "usuario": "marinaexemplo",
+      "url": "https://rede-a.example.invalid/marinaexemplo",
+      "grafia": "exata",
+      "nivel": "Mesmo nome",
+      "achado_por": "busca site:rede-a.example.invalid"
+    },
+    {
+      "rede": "Rede B",
+      "nome": "Marina Exemplo",
+      "usuario": "marina.exemplo",
+      "url": "https://rede-b.example.invalid/marina.exemplo",
+      "grafia": "exata",
+      "nivel": "Mesmo nome",
+      "achado_por": "diretório público da rede B"
+    }
+  ],
+  "pergunta_final": "Para localizar a pessoa exata, informe a cidade, a área de atuação ou a empresa.",
+  "fontes": [
+    { "id": "f1", "titulo": "Marina Exemplo (@marinaexemplo)", "url": "https://rede-a.example.invalid/marinaexemplo" },
+    { "id": "f2", "titulo": "Marina Exemplo", "url": "https://rede-b.example.invalid/marina.exemplo" },
+    { "id": "f3", "titulo": "Reportagem fictícia sobre livros infantis", "url": "https://noticias.example.invalid/livros", "trecho": "A ilustradora Mariana Exemplo..." }
+  ]
+}

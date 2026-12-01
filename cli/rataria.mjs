@@ -12,6 +12,7 @@ const help = `RatarIA ${metadata.version}
 Uso: rataria <install|update|uninstall> --client <cliente> [opcoes]
 
 Clientes: copilot, claude, codex, agents
+  --skill rataria|rataria-pessoas  Skill a instalar (padrao: rataria)
   --scope project|user  Projeto atual (padrao) ou perfil pessoal
   --project <pasta>     Projeto de destino; somente com escopo project
   --dry-run            Confere a operacao sem alterar arquivos
@@ -28,6 +29,7 @@ try {
   const { values, positionals } = parseArgs({
     options: {
       client: { type: 'string' },
+      skill: { type: 'string', default: 'rataria' },
       scope: { type: 'string', default: 'project' },
       project: { type: 'string' },
       'dry-run': { type: 'boolean', default: false },
@@ -47,7 +49,7 @@ try {
     if (!values.client) throw new Error('Escolha o cliente com --client copilot|claude|codex|agents.');
     if (values.scope === 'user' && values.project) throw new Error('--project nao pode ser combinado com --scope user.');
     const result = await manageSkill({
-      action: positionals[0], client: values.client, scope: values.scope,
+      action: positionals[0], client: values.client, scope: values.scope, skill: values.skill,
       project: values.project || process.cwd(), packageRoot, dryRun: values['dry-run'],
     });
     if (values.json) process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
